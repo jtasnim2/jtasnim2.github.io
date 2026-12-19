@@ -1,16 +1,263 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jannatul Tasnim</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jannatul Tasnim | Academic Portfolio</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+    color:#293b48;
+    line-height:1.8;
+}
+nav{
+    background:#17334d;
+    padding:20px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:24px;
+}
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+nav a:hover{color:#91d9d3}
+.container{
+    max-width:1150px;
+    margin:40px auto;
+    padding:0 20px;
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:28px;
+    align-items:start;
+}
+.sidebar,section{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 4px 20px #0000000d;
+}
+.sidebar{text-align:center}
+.photo{
+    width:165px;
+    height:165px;
+    border-radius:50%;
+    background:#dcebed;
+    margin:0 auto;
+    position:relative;
+    overflow:hidden;
+    display:grid;
+    place-items:center;
+    font-size:42px;
+    color:#17334d;
+}
+.photo img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+h1,h2,h3{color:#17334d}
+h1{font-size:26px}
+.position{
+    color:#167d83;
+    font-weight:bold;
+}
+section{margin-bottom:24px}
+h2{
+    margin-top:0;
+    border-bottom:2px solid #dcebed;
+    padding-bottom:12px;
+}
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+.tag{
+    background:#e8f3f3;
+    color:#24565a;
+    border-radius:6px;
+    padding:7px 14px;
+    font-size:14px;
+}
+footer{
+    background:#17334d;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+@media(max-width:760px){
+    .container{grid-template-columns:1fr}
+    nav{gap:14px}
+}
+</style>
 </head>
+
 <body>
+
+<nav>
+    <a href="#about">Home</a>
+    <a href="#education">Education</a>
+    <a href="#research">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#publications">Publications</a>
+    <a href="#cv">CV</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+
+<aside class="sidebar">
+
+    <div class="photo">
+        <span>JT</span>
+        <img src="profile.jpg"
+             alt="Jannatul Tasnim"
+             onerror="this.remove()">
+    </div>
+
     <h1>Jannatul Tasnim</h1>
-    <h3>Graduate Student | Mechanical Engineering</h3>
-    <p>The University of Toledo, Ohio, USA</p>
-    <hr>
-    <h2>About Me</h2>
-    <p>Welcome to my academic website!</p>
+
+    <p class="position">
+        Graduate Student<br>
+        Mechanical Engineering
+    </p>
+
+    <p>
+        The University of Toledo<br>
+        Ohio, United States
+    </p>
+
+</aside>
+
+<main>
+
+<section id="about">
+<h2>About Me</h2>
+
+<p>
+I am a graduate student in Mechanical Engineering
+at The University of Toledo, USA. I received my
+Bachelor's degree in Mechanical Engineering from
+Rajshahi University of Engineering & Technology
+(RUET), Bangladesh.
+</p>
+
+<p>
+My research interests include computational modeling,
+sustainable energy technologies, advanced materials,
+and engineering simulations.
+</p>
+</section>
+
+<section id="education">
+<h2>Education</h2>
+
+<h3>Master of Science in Mechanical Engineering</h3>
+<p>
+The University of Toledo, USA<br>
+2026 – Present
+</p>
+
+<h3>Bachelor of Science in Mechanical Engineering</h3>
+<p>
+Rajshahi University of Engineering & Technology
+(RUET), Bangladesh<br>
+2017 – 2022
+</p>
+</section>
+
+<section id="research">
+<h2>Research Interests</h2>
+
+<ul>
+<li>Battery Modeling and Energy Storage Systems</li>
+<li>Computational and Numerical Modeling</li>
+<li>Sustainable and Renewable Energy Technologies</li>
+<li>Computational Fluid Dynamics and Heat Transfer</li>
+<li>Nanotechnology and Advanced Materials</li>
+<li>Techno-economic and Life Cycle Assessment</li>
+</ul>
+
+</section>
+
+<section id="projects">
+<h2>Selected Projects</h2>
+
+<h3>Lithium-ion Battery Modeling</h3>
+<p>
+Computational investigation of battery behavior
+and degradation using physics-based modeling
+and PyBaMM.
+</p>
+
+<h3>Dynamic Analysis of a Chain-Bob System</h3>
+<p>
+Numerical and experimental investigation of
+natural frequencies and vibration modes.
+</p>
+
+<h3>Design of Experiments</h3>
+<p>
+Experimental design and statistical analysis
+for paper helicopter performance optimization.
+</p>
+</section>
+
+<section>
+<h2>Technical Skills</h2>
+
+<div class="tags">
+<span class="tag">ANSYS Fluent</span>
+<span class="tag">SolidWorks</span>
+<span class="tag">AutoCAD</span>
+<span class="tag">Python</span>
+<span class="tag">PyBaMM</span>
+<span class="tag">MATLAB</span>
+<span class="tag">GNU Octave</span>
+<span class="tag">RStudio</span>
+<span class="tag">HOMER Pro</span>
+<span class="tag">OriginPro</span>
+</div>
+
+</section>
+
+<section id="publications">
+<h2>Publications</h2>
+<p>Publication details will be added soon.</p>
+</section>
+
+<section id="cv">
+<h2>Curriculum Vitae</h2>
+<p>CV will be available here soon.</p>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+
+<p>
+Jannatul Tasnim<br>
+Mechanical Engineering<br>
+The University of Toledo<br>
+Toledo, Ohio, USA
+</p>
+</section>
+
+</main>
+</div>
+
+<footer>
+&copy; 2026 Jannatul Tasnim
+</footer>
+
 </body>
 </html>
