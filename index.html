@@ -3,289 +3,689 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jannatul Tasnim | Academic Portfolio</title>
+<title>Jannatul Tasnim | Mechanical Engineering</title>
 
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
+:root {
+    --bg:#faf9f5;
+    --sidebar:#efefec;
+    --text:#111111;
+    --accent:#173960;
+    --muted:#505966;
+    --border:#cdd1d4;
+    --hover:#dfe5ec;
+}
+
+body.dark {
+    --bg:#0c1016;
+    --sidebar:#101c2e;
+    --text:#f3f4f6;
+    --accent:#b2cff3;
+    --muted:#b2bccb;
+    --border:#344153;
+    --hover:#253956;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
+body {
     margin:0;
+    background:var(--bg);
+    color:var(--text);
     font-family:Arial,sans-serif;
-    background:#f4f6f9;
-    color:#293b48;
-    line-height:1.8;
+    line-height:1.75;
+    transition:background 0.3s,color 0.3s;
 }
-nav{
-    background:#17334d;
-    padding:20px;
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:24px;
-}
-nav a{
-    color:white;
+
+a {
+    color:var(--accent);
     text-decoration:none;
-    font-weight:bold;
 }
-nav a:hover{color:#91d9d3}
-.container{
-    max-width:1150px;
-    margin:40px auto;
-    padding:0 20px;
-    display:grid;
-    grid-template-columns:280px 1fr;
-    gap:28px;
-    align-items:start;
+
+a:hover {
+    text-decoration:underline;
 }
-.sidebar,section{
-    background:white;
-    padding:30px;
-    border-radius:12px;
-    box-shadow:0 4px 20px #0000000d;
-}
-.sidebar{text-align:center}
-.photo{
-    width:165px;
-    height:165px;
-    border-radius:50%;
-    background:#dcebed;
-    margin:0 auto;
-    position:relative;
-    overflow:hidden;
-    display:grid;
-    place-items:center;
-    font-size:42px;
-    color:#17334d;
-}
-.photo img{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-h1,h2,h3{color:#17334d}
-h1{font-size:26px}
-.position{
-    color:#167d83;
-    font-weight:bold;
-}
-section{margin-bottom:24px}
-h2{
-    margin-top:0;
-    border-bottom:2px solid #dcebed;
-    padding-bottom:12px;
-}
-.tags{
+
+.sidebar {
+    position:fixed;
+    left:0;
+    top:0;
+    width:280px;
+    height:100vh;
+    background:var(--sidebar);
+    border-right:1px solid var(--border);
     display:flex;
-    flex-wrap:wrap;
-    gap:10px;
+    flex-direction:column;
 }
-.tag{
-    background:#e8f3f3;
-    color:#24565a;
+
+.sidebar-content {
+    padding:35px 25px;
+    overflow:auto;
+}
+
+.name {
+    font-family:Georgia,serif;
+    font-size:29px;
+    font-weight:bold;
+    line-height:1.3;
+}
+
+.subtitle {
+    color:var(--muted);
+    font-size:15px;
+}
+
+nav {
+    margin:25px 0;
+    padding:15px 0;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+}
+
+nav a {
+    display:block;
+    padding:8px 12px;
+    color:var(--text);
+    border-left:3px solid transparent;
+}
+
+nav a:hover {
+    background:var(--hover);
+    border-left:3px solid var(--accent);
+    text-decoration:none;
+}
+
+.contact a {
+    display:block;
+    margin:10px 0;
+    font-size:14px;
+    overflow-wrap:anywhere;
+}
+
+#themeButton {
+    margin-top:auto;
+    padding:18px 25px;
+    background:var(--sidebar);
+    color:var(--text);
+    text-align:left;
+    border:none;
+    border-top:1px solid var(--border);
+    cursor:pointer;
+    font-size:16px;
+}
+
+#themeButton:hover {
+    background:var(--hover);
+}
+
+main {
+    margin-left:280px;
+    padding:0 6%;
+}
+
+article {
+    max-width:920px;
+    margin:auto;
+}
+
+section {
+    padding:38px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.bio {
+    display:flex;
+    align-items:center;
+    gap:40px;
+    padding:60px 0;
+}
+
+.bio-text {
+    flex:1;
+}
+
+.profile {
+    width:210px;
+    height:250px;
+    object-fit:cover;
+    object-position:center;
+    border-radius:12px;
+}
+
+h1,h2 {
+    font-family:Georgia,serif;
+    font-weight:normal;
+    line-height:1.2;
+}
+
+h1 {
+    font-size:48px;
+    margin:12px 0 20px;
+}
+
+h2 {
+    font-size:32px;
+    margin:0 0 22px;
+}
+
+h3 {
+    font-size:18px;
+    margin:0 0 5px;
+}
+
+.label {
+    font-size:12px;
+    letter-spacing:2px;
+    color:var(--accent);
+    font-weight:bold;
+    text-transform:uppercase;
+}
+
+.cv-button {
+    display:inline-block;
+    background:#173960;
+    color:white;
+    padding:10px 24px;
     border-radius:6px;
-    padding:7px 14px;
+    margin:10px 12px 0 0;
+}
+
+.cv-button:hover {
+    background:#365a80;
+    text-decoration:none;
+}
+
+.entry {
+    display:grid;
+    grid-template-columns:160px 1fr;
+    gap:20px;
+    padding:17px 0;
+}
+
+.entry + .entry {
+    border-top:1px solid var(--border);
+}
+
+.date {
+    color:var(--muted);
     font-size:14px;
 }
-.button{
-    display:inline-block;
-    background:#17334d;
-    color:white;
-    text-decoration:none;
-    padding:10px 20px;
-    border-radius:6px;
-    margin:6px 0;
+
+.details {
+    color:var(--muted);
+    font-size:15px;
 }
-.button:hover{background:#167d83}
-footer{
-    background:#17334d;
-    color:white;
-    text-align:center;
-    padding:20px;
+
+summary {
+    color:var(--accent);
+    cursor:pointer;
+    font-weight:bold;
+    padding:15px 0;
 }
-@media(max-width:760px){
-    .container{grid-template-columns:1fr}
-    nav{gap:14px}
+
+details + details {
+    border-top:1px solid var(--border);
+}
+
+li {
+    margin-bottom:18px;
+}
+
+li small {
+    display:block;
+    color:var(--muted);
+}
+
+footer {
+    color:var(--muted);
+    padding:30px 0 80px;
+    font-size:14px;
+}
+
+@media(max-width:900px) {
+    .sidebar {
+        position:relative;
+        width:100%;
+        height:auto;
+    }
+
+    .sidebar-content {
+        padding:20px;
+    }
+
+    nav {
+        display:flex;
+        flex-wrap:wrap;
+        gap:5px;
+    }
+
+    main {
+        margin-left:0;
+        padding:0 6%;
+    }
+
+    #themeButton {
+        position:fixed;
+        bottom:12px;
+        left:12px;
+        padding:10px 18px;
+        border:1px solid var(--border);
+        border-radius:25px;
+        z-index:100;
+    }
+}
+
+@media(max-width:600px) {
+    .bio {
+        flex-direction:column-reverse;
+        align-items:flex-start;
+        gap:20px;
+    }
+
+    .profile {
+        width:150px;
+        height:150px;
+        border-radius:50%;
+    }
+
+    .entry {
+        grid-template-columns:1fr;
+        gap:5px;
+    }
+
+    h1 {
+        font-size:36px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-    <a href="#about">Home</a>
-    <a href="#education">Education</a>
-    <a href="#research">Research</a>
-    <a href="#projects">Projects</a>
-    <a href="#publications">Publications</a>
-    <a href="#cv">CV</a>
-    <a href="#contact">Contact</a>
-</nav>
-
-<div class="container">
-
 <aside class="sidebar">
 
-    <div class="photo">
-        <span>JT</span>
-        <img src="profile.jpg"
-             alt="Jannatul Tasnim"
-             onerror="this.remove()">
-    </div>
+<div class="sidebar-content">
 
-    <h1>Jannatul Tasnim</h1>
+<div class="name">Jannatul Tasnim</div>
 
-    <p class="position">
-        Graduate Student<br>
-        Mechanical Engineering
-    </p>
+<p class="subtitle">
+Graduate Student<br>
+Mechanical Engineering<br>
+The University of Toledo
+</p>
 
-    <p>
-        The University of Toledo<br>
-        Ohio, United States
-    </p>
+<nav>
+<a href="#bio">Bio</a>
+<a href="#experience">Work Experience</a>
+<a href="#education">Education</a>
+<a href="#publications">Publications</a>
+<a href="#skills">Skills</a>
+</nav>
 
-    <a class="button"
-       href="Curriculum%20Vitae_Jannatul%20Tasnim-Dec%2019.pdf"
-       target="_blank" rel="noopener">
-        View CV
-    </a>
+<div class="contact">
+
+<strong>Contact</strong>
+
+<a href="mailto:Jannatul.Tasnim@rockets.utoledo.edu">
+Jannatul.Tasnim@rockets.utoledo.edu
+</a>
+
+<a href="https://www.linkedin.com/in/jannatul-tasnim-5352b5186/"
+target="_blank" rel="noopener">LinkedIn ↗</a>
+
+<a href="https://www.researchgate.net/profile/Jannatul-Tasnim-5"
+target="_blank" rel="noopener">ResearchGate ↗</a>
+
+<a href="https://scholar.google.com/citations?user=5VDDFrQAAAAJ&amp;hl=en"
+target="_blank" rel="noopener">Google Scholar ↗</a>
+
+</div>
+</div>
+
+<button id="themeButton" onclick="toggleTheme()">
+☾ Dark Mode
+</button>
 
 </aside>
 
 <main>
+<article>
 
-<section id="about">
-<h2>About Me</h2>
+<section id="bio" class="bio">
+
+<div class="bio-text">
+
+<div class="label">Mechanical Engineering</div>
+
+<h1>Jannatul Tasnim</h1>
 
 <p>
-I am a graduate student in Mechanical Engineering
-at The University of Toledo, USA. I received my
-Bachelor's degree in Mechanical Engineering from
-Rajshahi University of Engineering & Technology
-(RUET), Bangladesh.
+I am currently pursuing my M.Sc. in Mechanical
+Engineering at The University of Toledo, Ohio, USA.
 </p>
 
 <p>
-My research interests include computational modeling,
-sustainable energy technologies, advanced materials,
-and engineering simulations.
+My research interests center on phase-field modeling,
+dislocation dynamics, high-entropy alloys, crystal
+plasticity, and material deformation.
 </p>
+
+<p>
+Starting in Spring 2027, I will be serving as a
+Graduate Teaching Assistant for Materials Science
+and Engineering in the Materials Lab at The
+University of Toledo.
+</p>
+
+<a class="cv-button"
+href="Curriculum%20Vitae_Jannatul%20Tasnim-Dec%2019.pdf"
+target="_blank" rel="noopener">
+View CV
+</a>
+
+<a href="Curriculum%20Vitae_Jannatul%20Tasnim-Dec%2019.pdf"
+download>
+Download CV ↓
+</a>
+
+</div>
+
+<img class="profile" src="profile.jpg"
+alt="Jannatul Tasnim">
+
+</section>
+
+<section id="experience">
+
+<h2>Work Experience</h2>
+
+<div class="entry">
+<div class="date">Starting January 2027</div>
+<div>
+<h3>Incoming Graduate Teaching Assistant</h3>
+The University of Toledo
+<div class="details">
+Materials Science and Engineering, Materials Lab<br>
+Department of Mechanical, Industrial and
+Manufacturing Engineering (MIME)
+</div>
+</div>
+</div>
+
+<div class="entry">
+<div class="date">Jun 2020 – Oct 2022</div>
+<div>
+<h3>Content Representative</h3>
+Shabash Fakibaj
+</div>
+</div>
+
+<div class="entry">
+<div class="date">April 2022</div>
+<div>
+<h3>Industrial Trainee</h3>
+Bangladesh Industrial Technical Assistance
+Centre (BITAC)
+</div>
+</div>
+
+<div class="entry">
+<div class="date">2018 – 2021</div>
+<div>
+<h3>Lecturer</h3>
+Tukhor Coaching Centre
+<div class="details">
+Taught Physics, Chemistry and Mathematics
+to SSC and HSC students.
+</div>
+</div>
+</div>
+
+<div class="entry">
+<div class="date">Mar 2018 – Dec 2019</div>
+<div>
+<h3>Senior Executive</h3>
+Society of Computer Aided Designers RUET
+(SCADR)
+</div>
+</div>
+
 </section>
 
 <section id="education">
+
 <h2>Education</h2>
 
-<h3>Master of Science in Mechanical Engineering</h3>
-<p>
-The University of Toledo, USA<br>
-2026 – Present
-</p>
+<div class="entry">
+<div class="date">Aug 2026 – Present</div>
+<div>
+<h3>M.Sc. in Mechanical Engineering</h3>
+The University of Toledo
+<div class="details">
+Toledo, Ohio, USA
+</div>
+</div>
+</div>
 
-<h3>Bachelor of Science in Mechanical Engineering</h3>
-<p>
-Rajshahi University of Engineering & Technology
-(RUET), Bangladesh<br>
-2017 – 2022
-</p>
-</section>
+<div class="entry">
+<div class="date">Jan 2017 – Dec 2022</div>
+<div>
+<h3>B.Sc. in Mechanical Engineering</h3>
+Rajshahi University of Engineering &amp;
+Technology (RUET)
+<div class="details">
+Rajshahi, Bangladesh
+</div>
+</div>
+</div>
 
-<section id="research">
-<h2>Research Interests</h2>
+<div class="entry">
+<div class="date">2016</div>
+<div>
+<h3>Higher Secondary Certificate</h3>
+Ideal School and College, Dhaka
+<div class="details">
+Board Scholarship – General
+</div>
+</div>
+</div>
 
-<ul>
-<li>Battery Modeling and Energy Storage Systems</li>
-<li>Computational and Numerical Modeling</li>
-<li>Sustainable and Renewable Energy Technologies</li>
-<li>Computational Fluid Dynamics and Heat Transfer</li>
-<li>Nanotechnology and Advanced Materials</li>
-<li>Techno-economic and Life Cycle Assessment</li>
-</ul>
-
-</section>
-
-<section id="projects">
-<h2>Selected Projects</h2>
-
-<h3>Lithium-ion Battery Modeling</h3>
-<p>
-Computational investigation of battery behavior
-and degradation using physics-based modeling
-and PyBaMM.
-</p>
-
-<h3>Dynamic Analysis of a Chain-Bob System</h3>
-<p>
-Numerical and experimental investigation of
-natural frequencies and vibration modes.
-</p>
-
-<h3>Design of Experiments</h3>
-<p>
-Experimental design and statistical analysis
-for paper helicopter performance optimization.
-</p>
-</section>
-
-<section>
-<h2>Technical Skills</h2>
-
-<div class="tags">
-<span class="tag">ANSYS Fluent</span>
-<span class="tag">SolidWorks</span>
-<span class="tag">AutoCAD</span>
-<span class="tag">Python</span>
-<span class="tag">PyBaMM</span>
-<span class="tag">MATLAB</span>
-<span class="tag">GNU Octave</span>
-<span class="tag">RStudio</span>
-<span class="tag">HOMER Pro</span>
-<span class="tag">OriginPro</span>
+<div class="entry">
+<div class="date">2014</div>
+<div>
+<h3>Secondary School Certificate</h3>
+Ideal School and College, Dhaka
+<div class="details">
+Board Scholarship – Talent Pool
+</div>
+</div>
 </div>
 
 </section>
 
 <section id="publications">
+
 <h2>Publications</h2>
-<p>Publication details will be added soon.</p>
+
+<details open>
+
+<summary>Accepted Conference Papers (7)</summary>
+
+<ul>
+
+<li>
+Performance and Feasibility Analysis of a
+Flying Windmill (MARS) as an Innovative
+Airborne Wind Energy System
+<small>ICMMPE 2026</small>
+</li>
+
+<li>
+Precision Fermentation: Technological Advances,
+Applications and Future Prospects for Sustainable
+Food, Biopharmaceutical and Bioplastic Systems
+<small>ICMMPE 2026</small>
+</li>
+
+<li>
+Design and Cost Estimation of a Charging Station
+for Electric Three Wheelers Using Renewable
+Energy Sources
+<small>ICMMPE 2026</small>
+</li>
+
+<li>
+Performance Review and Comparative Analysis
+of Cylindrical, Hemispherical and Conventional
+Solar Stills for Small-Scale Freshwater Production
+<small>ICMERE 2025</small>
+</li>
+
+<li>
+Automatic Real Time Vehicle (Any Type Of)
+Number Plate Recognition
+<small>ICMERE 2025</small>
+</li>
+
+<li>
+Enhancing Fire Resistance of Bio-Composite
+(Wood Based) for Interior Applications:
+A Review and Future Directions
+<small>ICMERE 2025</small>
+</li>
+
+<li>
+Assessing Air Pollution in Dhaka:
+Impacts, Challenges, and Sustainable Solutions
+<small>ICMIME 2024 · Presented</small>
+</li>
+
+</ul>
+
+</details>
+
+<details>
+
+<summary>Submitted Conference Papers (2)</summary>
+
+<ul>
+
+<li>
+Advancements in HVAC Energy Efficiency Through
+Innovative Technologies and Phase Change
+Material Integration
+<small>ICMERE 2025 · Submitted</small>
+</li>
+
+<li>
+Simulation &amp; Experimental Analysis of a
+Direct Drive In-Wheel Motor System for
+Electric Vehicle
+<small>ICME 2025 · Submitted</small>
+</li>
+
+</ul>
+
+</details>
+
+<details>
+
+<summary>Journal Manuscripts and Ongoing Research (4)</summary>
+
+<ul>
+
+<li>
+Observation of the Performance of a Solar
+Desalination System by Integrating Fins,
+Nanofluids, Corrugated Surface and Phase
+Change Material
+<small>Submitted</small>
+</li>
+
+<li>
+Long-Term Feasibility of a PV-Biogas Hybrid
+Energy System for Off-Grid Cattle Farm in
+Bangladesh
+<small>Under Review</small>
+</li>
+
+<li>
+Geothermal Energy Development in Bangladesh:
+A Comprehensive Review and Future Outlook
+<small>Ongoing</small>
+</li>
+
+<li>
+Synthesis and Characterization of
+Desalination Technologies
+<small>Under Review</small>
+</li>
+
+</ul>
+
+</details>
+
 </section>
 
-<section id="cv">
-<h2>Curriculum Vitae</h2>
+<section id="skills">
 
-<a class="button"
-   href="Curriculum%20Vitae_Jannatul%20Tasnim-Dec%2019.pdf"
-   target="_blank" rel="noopener">
-    View CV
-</a>
+<h2>Skills</h2>
 
-<a class="button"
-   href="Curriculum%20Vitae_Jannatul%20Tasnim-Dec%2019.pdf"
-   download>
-    Download CV
-</a>
-
-</section>
-
-<section id="contact">
-<h2>Contact</h2>
-
-<p>
-Jannatul Tasnim<br>
-Mechanical Engineering<br>
-The University of Toledo<br>
-Toledo, Ohio, USA
-</p>
-</section>
-
-</main>
+<div class="entry">
+<div class="date">Engineering Software</div>
+<div>AutoCAD, SolidWorks, ANSYS, HOMER</div>
 </div>
 
+<div class="entry">
+<div class="date">Programming</div>
+<div>Python, MATLAB</div>
+</div>
+
+<div class="entry">
+<div class="date">Data Analysis</div>
+<div>OriginPro, Microsoft Excel, Google Sheets</div>
+</div>
+
+<div class="entry">
+<div class="date">Other Tools</div>
+<div>Microsoft Office, Windows</div>
+</div>
+
+</section>
+
 <footer>
-&copy; 2026 Jannatul Tasnim
+© Jannatul Tasnim · Toledo, Ohio, USA
 </footer>
+
+</article>
+</main>
+
+<script>
+function toggleTheme(){
+    document.body.classList.toggle("dark");
+
+    const dark = document.body.classList.contains("dark");
+
+    document.getElementById("themeButton").textContent =
+        dark ? "☀ Light Mode" : "☾ Dark Mode";
+
+    try {
+        localStorage.setItem("theme",dark ? "dark" : "light");
+    } catch {}
+}
+
+try {
+    if(localStorage.getItem("theme")==="dark"){
+        toggleTheme();
+    }
+} catch {}
+</script>
 
 </body>
 </html>
